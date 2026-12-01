@@ -18,11 +18,11 @@ import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/m
 const SYMBOL = 'CBBTC';
 
 // Slippage caps, in basis points, measured from the latest close the bot
-// was sent: the anchor buy may move 200 bps, a ferry sell 150 bps, and the
-// buy-back that follows a sell 200 bps like the anchor buy.
+// was sent: the anchor buy may move 200 bps, and each ferry leg -- the sell
+// and the buy-back that follows it -- 150 bps.
 const ANCHOR_SLIPPAGE_BPS = 200;
 const SELL_SLIPPAGE_BPS = 150;
-const BUYBACK_SLIPPAGE_BPS = 200;
+const BUYBACK_SLIPPAGE_BPS = 150;
 
 // Ferry legs, in micro-USDC. A sell is about $115 of the position; it only
 // runs while the position is still worth more than $135, so the ferry never
